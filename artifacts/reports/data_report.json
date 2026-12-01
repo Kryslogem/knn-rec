@@ -1,0 +1,220 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "ratings_no_missing",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "missing_cells": 0
+      }
+    },
+    {
+      "name": "rating_in_range",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "out_of_range_rows": 0,
+        "range": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "name": "rating_integer",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "non_integer_rows": 0
+      }
+    },
+    {
+      "name": "unique_user_movie_pair",
+      "passed": true,
+      "severity": "warning",
+      "detail": {
+        "duplicate_rows": 0,
+        "rule": "keep latest timestamp"
+      }
+    },
+    {
+      "name": "movie_ids_in_catalog",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "orphan_movie_ids": [],
+        "count": 0
+      }
+    },
+    {
+      "name": "unique_movie_id_in_catalog",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "duplicate_ids": 0
+      }
+    },
+    {
+      "name": "unique_movie_title",
+      "passed": false,
+      "severity": "warning",
+      "detail": {
+        "count": 18,
+        "examples": [
+          {
+            "movie_id": 670,
+            "title": "Body Snatchers (1993)"
+          },
+          {
+            "movie_id": 573,
+            "title": "Body Snatchers (1993)"
+          },
+          {
+            "movie_id": 1650,
+            "title": "Butcher Boy, The (1998)"
+          },
+          {
+            "movie_id": 1645,
+            "title": "Butcher Boy, The (1998)"
+          },
+          {
+            "movie_id": 1234,
+            "title": "Chairman of the Board (1998)"
+          },
+          {
+            "movie_id": 1654,
+            "title": "Chairman of the Board (1998)"
+          },
+          {
+            "movie_id": 246,
+            "title": "Chasing Amy (1997)"
+          },
+          {
+            "movie_id": 268,
+            "title": "Chasing Amy (1997)"
+          },
+          {
+            "movie_id": 1606,
+            "title": "Deceiver (1997)"
+          },
+          {
+            "movie_id": 309,
+            "title": "Deceiver (1997)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "movie_has_genre",
+      "passed": true,
+      "severity": "warning",
+      "detail": {
+        "movies_without_genre": 0
+      }
+    },
+    {
+      "name": "movie_has_year",
+      "passed": false,
+      "severity": "warning",
+      "detail": {
+        "movies_without_year": 1
+      }
+    },
+    {
+      "name": "counts_match_u_info",
+      "passed": true,
+      "severity": "error",
+      "detail": {
+        "users": [
+          943,
+          943
+        ],
+        "items": [
+          1682,
+          1682
+        ],
+        "ratings": [
+          100000,
+          100000
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "n_users": 943,
+    "n_items_catalog": 1682,
+    "n_items_rated": 1682,
+    "n_ratings": 100000,
+    "sparsity": 0.93695,
+    "rating_mean": 3.5299,
+    "rating_std": 1.1257,
+    "rating_distribution": {
+      "1": 6110,
+      "2": 11370,
+      "3": 27145,
+      "4": 34174,
+      "5": 21201
+    },
+    "ratings_per_user": {
+      "min": 20,
+      "p25": 33.0,
+      "median": 65.0,
+      "mean": 106.045,
+      "p75": 148.0,
+      "max": 737
+    },
+    "ratings_per_item": {
+      "min": 1,
+      "p25": 6.0,
+      "median": 27.0,
+      "mean": 59.453,
+      "p75": 80.0,
+      "max": 583
+    },
+    "items_with_lt_5_ratings": 333,
+    "items_with_1_rating": 141,
+    "top10_items_share_of_ratings": 0.0486,
+    "timestamp_range_utc": [
+      "1997-09-20 03:05:10",
+      "1998-04-22 23:10:38"
+    ],
+    "genre_counts": {
+      "Drama": 725,
+      "Comedy": 505,
+      "Action": 251,
+      "Thriller": 251,
+      "Romance": 247,
+      "Adventure": 135,
+      "Children's": 122,
+      "Crime": 109,
+      "Sci-Fi": 101,
+      "Horror": 92,
+      "War": 71,
+      "Mystery": 61,
+      "Musical": 56,
+      "Documentary": 50,
+      "Animation": 42,
+      "Western": 27,
+      "Film-Noir": 24,
+      "Fantasy": 22,
+      "unknown": 2
+    }
+  },
+  "cleaning": {
+    "duplicate_rows_dropped": 0,
+    "rows_after_cleaning": 100000
+  },
+  "source": {
+    "name": "MovieLens 100K",
+    "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+    "homepage": "https://grouplens.org/datasets/movielens/100k/",
+    "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+    "zip_path": "D:/tmp_final_check/data/raw/ml-100k.zip",
+    "zip_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+    "checksum_verified": true,
+    "extracted_dir": "D:/tmp_final_check/data/raw/ml-100k",
+    "u_data_sha256": "06416e597f82b7342361e41163890c81036900f418ad91315590814211dca490"
+  },
+  "generated_at": "2026-12-01T02:58:48+00:00"
+}

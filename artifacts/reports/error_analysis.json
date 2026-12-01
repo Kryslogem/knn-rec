@@ -1,0 +1,232 @@
+{
+  "by_user_activity": [
+    {
+      "group": "low (<30)",
+      "n": 1306,
+      "rmse_knn_baseline": 1.0054706933855333,
+      "bias_knn_baseline": 0.021144169857961845,
+      "rmse_bias_only": 0.9994094046417864,
+      "bias_bias_only": -0.004109209507746224
+    },
+    {
+      "group": "mid (30-99)",
+      "n": 4528,
+      "rmse_knn_baseline": 0.9383931941939888,
+      "bias_knn_baseline": 0.03133817998316197,
+      "rmse_bias_only": 0.952956298978267,
+      "bias_bias_only": -0.0115574710039305
+    },
+    {
+      "group": "high (100+)",
+      "n": 9171,
+      "rmse_knn_baseline": 0.9113414098642958,
+      "bias_knn_baseline": 0.016124001289653408,
+      "rmse_bias_only": 0.928464740433034,
+      "bias_bias_only": 0.003721012152547095
+    }
+  ],
+  "by_item_popularity": [
+    {
+      "group": "0 (not in train)",
+      "n": 31,
+      "rmse_knn_baseline": 1.2785958808115503,
+      "bias_knn_baseline": 0.6106013424660683,
+      "rmse_bias_only": 1.2785958808115503,
+      "bias_bias_only": 0.6106013424660683
+    },
+    {
+      "group": "1-9",
+      "n": 479,
+      "rmse_knn_baseline": 1.0817235177216287,
+      "bias_knn_baseline": 0.09983985057934526,
+      "rmse_bias_only": 1.0355782350939309,
+      "bias_bias_only": 0.18992086983421333
+    },
+    {
+      "group": "10-49",
+      "n": 3353,
+      "rmse_knn_baseline": 0.9902310784344382,
+      "bias_knn_baseline": -0.02077847127940513,
+      "rmse_bias_only": 0.977679663754563,
+      "bias_bias_only": 0.00017546832168135914
+    },
+    {
+      "group": "50+",
+      "n": 11142,
+      "rmse_knn_baseline": 0.9000256966829764,
+      "bias_knn_baseline": 0.02874753767560204,
+      "rmse_bias_only": 0.925947893612333,
+      "bias_bias_only": -0.012032178910567076
+    }
+  ],
+  "by_true_rating": [
+    {
+      "group": "1",
+      "n": 885,
+      "rmse_knn_baseline": 1.8197842665795727,
+      "bias_knn_baseline": 1.6289589047624287,
+      "rmse_bias_only": 1.908412510539783,
+      "bias_bias_only": 1.7615719051969283
+    },
+    {
+      "group": "2",
+      "n": 1732,
+      "rmse_knn_baseline": 1.2371809518307044,
+      "bias_knn_baseline": 1.0423417681707454,
+      "rmse_bias_only": 1.2504781241905651,
+      "bias_bias_only": 1.1152785333940907
+    },
+    {
+      "group": "3",
+      "n": 4065,
+      "rmse_knn_baseline": 0.6808673732829046,
+      "bias_knn_baseline": 0.362927358391333,
+      "rmse_bias_only": 0.6256661840080027,
+      "bias_bias_only": 0.36898508017116755
+    },
+    {
+      "group": "4",
+      "n": 5133,
+      "rmse_knn_baseline": 0.5883587145887749,
+      "bias_knn_baseline": -0.2747988386502091,
+      "rmse_bias_only": 0.5702041052409784,
+      "bias_bias_only": -0.3332944332784787
+    },
+    {
+      "group": "5",
+      "n": 3190,
+      "rmse_knn_baseline": 1.0742618400643162,
+      "bias_knn_baseline": -0.9386630299780746,
+      "rmse_bias_only": 1.13791505935854,
+      "bias_bias_only": -1.0355332397138295
+    }
+  ],
+  "by_n_neighbors": [
+    {
+      "group": "0",
+      "n": 73,
+      "rmse_knn_baseline": 1.243082879650687,
+      "bias_knn_baseline": 0.33344256421619217
+    },
+    {
+      "group": "1-5",
+      "n": 582,
+      "rmse_knn_baseline": 1.0653003240445242,
+      "bias_knn_baseline": 0.11249116866728129
+    },
+    {
+      "group": "6-20",
+      "n": 2478,
+      "rmse_knn_baseline": 1.0048781745300324,
+      "bias_knn_baseline": -0.015267459300358829
+    },
+    {
+      "group": ">20",
+      "n": 11872,
+      "rmse_knn_baseline": 0.9015272361593106,
+      "bias_knn_baseline": 0.022355826939000713
+    }
+  ],
+  "worst_10": [
+    {
+      "user_id": 13,
+      "movie": "Steel (1997)",
+      "rating": 5,
+      "est": 1.0,
+      "source": "knn",
+      "n_neighbors": 8,
+      "user_train_n": 446,
+      "item_train_n": 12
+    },
+    {
+      "user_id": 54,
+      "movie": "Microcosmos: Le peuple de l'herbe (1996)",
+      "rating": 1,
+      "est": 4.852,
+      "source": "knn",
+      "n_neighbors": 6,
+      "user_train_n": 45,
+      "item_train_n": 15
+    },
+    {
+      "user_id": 279,
+      "movie": "Thin Blue Line, The (1988)",
+      "rating": 1,
+      "est": 4.803,
+      "source": "knn",
+      "n_neighbors": 8,
+      "user_train_n": 304,
+      "item_train_n": 23
+    },
+    {
+      "user_id": 405,
+      "movie": "Jaws 2 (1978)",
+      "rating": 5,
+      "est": 1.31,
+      "source": "knn",
+      "n_neighbors": 24,
+      "user_train_n": 515,
+      "item_train_n": 44
+    },
+    {
+      "user_id": 127,
+      "movie": "Chasing Amy (1997)",
+      "rating": 1,
+      "est": 4.635,
+      "source": "knn",
+      "n_neighbors": 40,
+      "user_train_n": 17,
+      "item_train_n": 175
+    },
+    {
+      "user_id": 867,
+      "movie": "Leaving Las Vegas (1995)",
+      "rating": 1,
+      "est": 4.543,
+      "source": "knn",
+      "n_neighbors": 40,
+      "user_train_n": 67,
+      "item_train_n": 212
+    },
+    {
+      "user_id": 887,
+      "movie": "Bio-Dome (1996)",
+      "rating": 5,
+      "est": 1.459,
+      "source": "knn",
+      "n_neighbors": 7,
+      "user_train_n": 119,
+      "item_train_n": 18
+    },
+    {
+      "user_id": 405,
+      "movie": "How to Make an American Quilt (1995)",
+      "rating": 5,
+      "est": 1.533,
+      "source": "knn",
+      "n_neighbors": 17,
+      "user_train_n": 515,
+      "item_train_n": 42
+    },
+    {
+      "user_id": 532,
+      "movie": "Wild Things (1998)",
+      "rating": 5,
+      "est": 1.656,
+      "source": "knn",
+      "n_neighbors": 3,
+      "user_train_n": 192,
+      "item_train_n": 6
+    },
+    {
+      "user_id": 312,
+      "movie": "Hunt for Red October, The (1990)",
+      "rating": 1,
+      "est": 4.342,
+      "source": "knn",
+      "n_neighbors": 40,
+      "user_train_n": 157,
+      "item_train_n": 172
+    }
+  ]
+}
