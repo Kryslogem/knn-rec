@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@import "@fontsource/geist-sans/latin-400.css";
+@import "@fontsource/geist-sans/latin-500.css";
+@import "@fontsource/geist-sans/latin-600.css";
+@import "@fontsource/geist-mono/latin-400.css";
+@import "@fontsource/geist-mono/latin-500.css";
+@import "@fontsource/newsreader/latin-400.css";
+
+/*
+  Premium utilitarian minimalism: warm monochrome, serif headlines, flat 1px borders.
+  Colour is scarce: actions are near-black, and only status uses muted pastels.
+  Light: bone-white canvas, charcoal text. Dark: warm near-black canvas, off-white text.
+  The active theme is the data-theme attribute on <html>, set before first paint (see index.html).
+*/
+@theme {
+  --font-sans: "Geist Sans", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --font-serif: "Newsreader", "Lyon Text", "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono", "SF Mono", ui-monospace, Consolas, monospace;
+
+  --color-canvas: #fbfbfa;
+  --color-surface: #ffffff;
+  --color-bone: #f7f6f3;
+  --color-ink: #2f3437;
+  --color-strong: #111111;
+  --color-muted: #787774;
+  --color-faint: #cfcdc8;
+  --color-line: #eaeaea;
+
+  --color-primary: #111111;
+  --color-primary-hover: #333333;
+  --color-on-primary: #ffffff;
+
+  --color-blue-soft: #e1f3fe;
+  --color-blue-ink: #1f6c9f;
+  --color-green-soft: #edf3ec;
+  --color-green-ink: #346538;
+  --color-yellow-soft: #fbf3db;
+  --color-yellow-ink: #956400;
+  --color-red-soft: #fdebec;
+  --color-red-ink: #9f2f2d;
+
+  --glow-1: rgba(120, 100, 60, 0.035);
+  --glow-2: rgba(120, 100, 60, 0.02);
+  --scrim: rgba(17, 17, 17, 0.3);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #111111;
+  --color-surface: #191919;
+  --color-bone: #202020;
+  --color-ink: #e6e4df;
+  --color-strong: #ffffff;
+  --color-muted: #9b9a97;
+  --color-faint: #4a4a48;
+  --color-line: #2f2f2f;
+
+  --color-primary: #f7f6f3;
+  --color-primary-hover: #d9d7d2;
+  --color-on-primary: #111111;
+
+  --color-blue-soft: #1d3340;
+  --color-blue-ink: #8fc4e8;
+  --color-green-soft: #1f2e21;
+  --color-green-ink: #96c79a;
+  --color-yellow-soft: #36301b;
+  --color-yellow-ink: #e3bd66;
+  --color-red-soft: #3a2223;
+  --color-red-ink: #e8a3a1;
+
+  --glow-1: rgba(255, 255, 255, 0.025);
+  --glow-2: rgba(255, 255, 255, 0.012);
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+html[data-theme="light"] { color-scheme: light; }
+
+html { background: var(--color-canvas); }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+::selection { background: var(--color-blue-soft); color: var(--color-blue-ink); }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Ambient depth: a barely visible warm glow behind the page, on a fixed layer that never receives pointer events. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(72rem 40rem at 50% -14%, var(--glow-1), transparent 64%),
+    radial-gradient(44rem 32rem at 104% 58%, var(--glow-2), transparent 64%);
+}
+
+@layer components {
+  /* ---- Type ---- */
+  .title-xl {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--color-strong);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+  .title-md {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.014em;
+    line-height: 1.2;
+    color: var(--color-strong);
+    font-size: 1.65rem;
+  }
+  .numeral {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--color-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .meta { font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); }
+
+  /* ---- Surfaces ---- */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .card-lift:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); border-color: var(--color-faint); }
+  .divide-line > * + * { border-top: 1px solid var(--color-line); }
+
+  /* ---- Controls: crisp 6px corners, flat, no shadow ---- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-surface);
+    color: var(--color-strong);
+    padding: 0.5rem 1.1rem;
+    font: 500 14px/1.3 var(--font-sans);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms ease, transform 150ms ease, border-color 150ms ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--color-faint); background: var(--color-bone); }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { cursor: not-allowed; opacity: 0.45; }
+  .btn-primary { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
+  .btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+  .btn-danger { background: var(--color-red-soft); color: var(--color-red-ink); border-color: transparent; }
+  .btn-danger:hover:not(:disabled) { background: color-mix(in oklab, var(--color-red-soft) 85%, var(--color-red-ink)); }
+  .btn-sm { padding: 0.28rem 0.8rem; font-size: 13px; }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-surface);
+    color: var(--color-strong);
+    padding: 0.55rem 0.9rem;
+    font: 400 14.5px/1.4 var(--font-sans);
+    transition: border-color 150ms ease, background-color 200ms ease;
+  }
+  .field::placeholder { color: var(--color-muted); opacity: 1; }
+  .field:hover { border-color: var(--color-faint); }
+  .field:focus { outline: 2px solid color-mix(in oklab, var(--color-primary) 35%, transparent); outline-offset: 0; border-color: var(--color-primary); }
+  .field[aria-invalid="true"] { border-color: var(--color-red-ink); }
+  select.field { cursor: pointer; }
+
+  .badge {
+    display: inline-block;
+    border-radius: 9999px;
+    padding: 1px 9px;
+    font-size: 10.5px;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+    background: var(--color-bone);
+    color: var(--color-muted);
+  }
+  .badge-blue { background: var(--color-blue-soft); color: var(--color-blue-ink); }
+  .badge-green { background: var(--color-green-soft); color: var(--color-green-ink); }
+  .badge-yellow { background: var(--color-yellow-soft); color: var(--color-yellow-ink); }
+  .badge-red { background: var(--color-red-soft); color: var(--color-red-ink); }
+
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-bone);
+    padding: 0 6px;
+    color: var(--color-ink);
+  }
+
+  .segmented { display: inline-flex; border-radius: 8px; background: var(--color-bone); padding: 3px; gap: 2px; }
+  .segmented button {
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    padding: 0.32rem 0.95rem;
+    font: 500 13.5px/1.3 var(--font-sans);
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .segmented button:hover { color: var(--color-strong); }
+  .segmented button[aria-selected="true"], .segmented button[aria-pressed="true"] { background: var(--color-surface); color: var(--color-strong); outline: 1px solid var(--color-line); }
+
+  /* ---- Tables: no boxes, only row dividers ---- */
+  .table { width: 100%; border-collapse: collapse; text-align: left; }
+  .table th {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  .table td { padding: 0.85rem 0.8rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .table tbody tr:last-child td { border-bottom: 0; }
+  .table tbody tr:hover { background: var(--color-bone); }
+
+  /* ---- Rating stars: filled in ink ---- */
+  .star { padding: 2px; line-height: 0; border: 0; background: transparent; cursor: pointer; color: var(--color-faint); transition: color 120ms ease, transform 120ms ease; }
+  .star[data-on="true"] { color: var(--color-primary); }
+  .star:active:not(:disabled) { transform: scale(0.92); }
+  .star:disabled { cursor: not-allowed; opacity: 0.5; }
+
+  /* ---- Loading ---- */
+  .skeleton { background: var(--color-bone); border-radius: 12px; }
+  .spinner { width: 16px; height: 16px; border: 2px solid var(--color-line); border-top-color: var(--color-primary); border-radius: 9999px; }
+
+  .bar { height: 5px; border-radius: 9999px; background: var(--color-bone); overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--color-primary); border-radius: 9999px; }
+}
+
+/* ---- Motion: gentle, transform/opacity only, fully gated ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--index, 0) * 80ms);
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .skeleton { animation: soft-pulse 1.6s ease-in-out infinite; }
+  .spinner { animation: spin 0.8s linear infinite; }
+  @keyframes soft-pulse { 50% { opacity: 0.55; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}
+
+/* ---- Charts follow the theme through CSS variables ---- */
+.recharts-text, .recharts-legend-item-text, .recharts-cartesian-axis-tick-value {
+  font-family: var(--font-sans) !important;
+  font-size: 11.5px !important;
+  fill: var(--color-muted);
+}
+.recharts-cartesian-grid line { stroke: var(--color-line); }
