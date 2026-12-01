@@ -1,0 +1,31 @@
+# KNNBaseline configuration FROZEN by scripts/tune.py on VALIDATION (the test split is not used).
+# Generated automatically: re-run tune.py to update it; do not edit by hand if you want reproducibility.
+algorithm: knn_baseline
+user_based: true
+baseline:
+  method: als
+  n_epochs: 10
+  reg_u: 5.0
+  reg_i: 5.0
+similarity:
+  name: pearson_baseline
+  shrinkage: 200.0
+  min_support: 1
+knn:
+  k: 40
+  min_k: 3
+competitors:
+  knn_basic:
+    k: 60
+  knn_baseline_no_shrinkage:
+    k: 80
+serving:
+  top_n: 10
+  max_n: 50
+  popular_bayes_m: 20
+  min_item_ratings: 50
+selected_on: validation
+selection_rule: min RMSE (round 4); tie -> max NDCG@10 among top-3 by RMSE
+split_hash: 24f1564dab24feb4ad79614fcc19636a0d917224d5066cea1008aa5806f4a6a1
+threshold_selection_rule: max NDCG@10 on validation (frozen KNNBaseline) while keeping
+  at least 25% of the catalogue as candidates; ties -> smaller threshold

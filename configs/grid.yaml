@@ -1,0 +1,18 @@
+# Tuning grid on VALIDATION (stage 3).
+# Rule: lowest validation RMSE; ties -> higher NDCG@10.
+k: [10, 20, 40, 60, 80]
+shrinkage: [0, 25, 50, 100, 200]
+min_support: [1, 3, 5]
+min_k: [1, 3]
+reg:            # pair (reg_u, reg_i)
+  - [5, 5]
+  - [15, 10]
+  - [25, 15]
+n_epochs: [10]
+
+# Minimum number of ratings (in train) a film needs to be ranked in the Top-N.
+# Chosen by NDCG@10 on validation after the KNN configuration is frozen.
+min_item_ratings: [0, 5, 10, 20, 30, 50, 75, 100, 150]
+# NDCG increases monotonically with the threshold (the list gradually becomes "popular films only"), so we must keep
+# at least this share of the catalogue as candidates. This is a design assumption and can be adjusted.
+min_candidate_share: 0.25
