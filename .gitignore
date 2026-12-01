@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment secrets
+.env
+
+# Extracted/processed data (keep bundled ml-100k.zip and .gitkeep)
+data/raw/ml-100k/
+data/processed/*
+!data/processed/.gitkeep
+
+# Trained model artifacts (keep .gitkeep and pre-generated reports)
+artifacts/models/*
+!artifacts/models/.gitkeep
+artifacts/logs/
+artifacts/*.log
+
+# Operational databases
+*.db
+*.sqlite3
+
+# Frontend build & dependencies
+frontend/node_modules/
+node_modules/
+frontend/dist/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
